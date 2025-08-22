@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Marck+Script&display=swap');
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+        }
+        
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+        }
+        
+        .days-counter {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            display: inline-block;
+            margin: 0 5px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        .date {
+            font-style: italic;
+            margin-top: 20px;
+            color: #888;
+        }
+        
+        .flowers {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            font-size: 2rem;
+            opacity: 0.2;
+            transform: rotate(-30deg);
+            user-select: none;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .days-counter { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flowers">🌸</div>
+        <h1>Для моей любимой</h1>
+        
+        <div class="days-counter" id="daysCounter">0</div>
+        
+        <div class="message">
+            <p>Моя дорогая,</p>
+            <p>Каждый из этих дней с тобой был особенным и наполненным счастьем. С момента нашей встречи <span class="heart">❤️</span> мой мир заиграл новыми красками.</p>
+            <p>Ты — самое прекрасное, что случилось со мной, и я с нетерпением жду каждого нового дня, проведенного рядом с тобой.</p>
+            <p>Спасибо, что ты есть в моей жизни!</p>
+        </div>
+        
+        <div class="date">Мы знакомы с 6 сентября 2024 года</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Дата знакомства
+            const startDate = new Date('2024-09-06');
+            
+            function updateCounter() {
+                const today = new Date();
+                // Устанавливаем время на 00:00:00 для точного расчета дней
+                today.setHours(0, 0, 0, 0);
+                startDate.setHours(0, 0, 0, 0);
+                
+                // Вычисляем разницу в миллисекундах и преобразуем в дни
+                const diffTime = today - startDate;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                
+                // Обновляем счетчик
+                document.getElementById('daysCounter').textContent = diffDays;
+            }
+            
+            // Обновляем счетчик при загрузке
+            updateCounter();
+            
+            // Обновляем счетчик каждый день (раз в сутки)
+            setInterval(updateCounter, 86400000);
+        });
+    </script>
+</body>
+</html>
